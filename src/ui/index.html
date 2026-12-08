@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pan · Quota tracker</title>
+    <style>/*__INLINE_CSS__*/</style>
+  </head>
+  <body>
+    <main class="panel" aria-label="Pan quota tracker and companion">
+      <header class="header">
+        <div class="brand">
+          <h1 class="brand-title">Pan · Quota tracker</h1>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Quota data source">
+          <button id="btn-mode-sample" class="mode-btn" type="button" aria-pressed="true">Sample</button>
+          <button id="btn-mode-live" class="mode-btn" type="button" aria-pressed="false">Live</button>
+        </div>
+      </header>
+
+      <!-- Pan Animated Companion Stage -->
+      <section class="card stage-card" aria-label="Pan companion">
+        <div id="pan-stage" class="pan-stage">
+          <div id="pan-medallion" class="pan-medallion anim-breathe">
+            <img
+              id="pan-main-sprite"
+              class="pan-sprite"
+              alt="Pan the companion"
+              src="__PAN_SPRITE_DATA_URI__"
+            />
+          </div>
+
+          <!-- Tear & Sparkle SVG Overlays -->
+          <div class="pan-overlay" aria-hidden="true">
+            <svg class="tear tear-left" viewBox="0 0 12 16" fill="none">
+              <path d="M6 1C6 1 1 7.4 1 10.6C1 13.4 3.2 15.5 6 15.5C8.8 15.5 11 13.4 11 10.6C11 7.4 6 1 6 1Z" fill="#60A5FA" stroke="#2563EB" stroke-width="1"/>
+            </svg>
+            <svg class="tear tear-right" viewBox="0 0 12 16" fill="none">
+              <path d="M6 1C6 1 1 7.4 1 10.6C1 13.4 3.2 15.5 6 15.5C8.8 15.5 11 13.4 11 10.6C11 7.4 6 1 6 1Z" fill="#60A5FA" stroke="#2563EB" stroke-width="1"/>
+            </svg>
+            <svg class="sparkle sparkle-1" viewBox="0 0 20 20" fill="none">
+              <path d="M10 1L12.3 7.7L19 10L12.3 12.3L10 19L7.7 12.3L1 10L7.7 7.7L10 1Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1"/>
+            </svg>
+            <svg class="sparkle sparkle-2" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2L11.8 8.2L18 10L11.8 11.8L10 18L8.2 11.8L2 10L8.2 8.2L10 2Z" fill="#FDE047" stroke="#CA8A04" stroke-width="1"/>
+            </svg>
+            <svg class="sparkle sparkle-3" viewBox="0 0 20 20" fill="none">
+              <path d="M10 3L11.5 8.5L17 10L11.5 11.5L10 17L8.5 11.5L3 10L8.5 8.5L10 3Z" fill="#FACC15"/>
+            </svg>
+          </div>
+
+          <div class="voice-wave" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="stage-status" aria-live="polite">
+          <span id="badge-emotion" class="pill">Calm</span>
+          <span id="badge-state" class="pill">Quota healthy</span>
+          <span id="badge-mic" class="pill pill-mic hidden">
+            <span class="mic-dot"></span> Listening
+          </span>
+        </div>
+
+        <div id="pan-bubble" class="pan-bubble" aria-live="polite">
+          <div id="pan-reply-text">Hi! I'm Pan. I'll keep an eye on your quota and stay right beside you.</div>
+          <div id="pan-bubble-actions" class="pan-bubble-actions hidden">
+            <button id="btn-send-to-chat" class="btn btn-sm" type="button">Send to chat</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quota Tracker Card -->
+      <section class="card" aria-label="Quota details">
+        <div class="quota-hero">
+          <div id="quota-value" class="quota-value">—</div>
+          <div id="quota-reset" class="quota-reset">Reset time unavailable</div>
+        </div>
+
+        <div id="progress-track" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="select-bucket">Model group &amp; window</label>
+            <select id="select-bucket"></select>
+          </div>
+
+          <div id="sample-scenario-wrap" class="field">
+            <label for="select-scenario">Sample scenario</label>
+            <select id="select-scenario"></select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-refresh" class="btn btn-primary" type="button">Refresh quota</button>
+          <button id="btn-talk" class="btn" type="button">Talk to Pan</button>
+          <button id="btn-done-listening" class="btn btn-primary hidden" type="button">Done</button>
+          <button id="btn-cancel-listening" class="btn hidden" type="button">Cancel</button>
+          <button id="btn-stop-speaking" class="btn btn-danger hidden" type="button">Stop speaking</button>
+        </div>
+
+        <div class="meta-foot">
+          <span id="badge-source" class="pill pill-sample">Sample data</span>
+          <span id="label-last-checked">Not checked yet</span>
+        </div>
+      </section>
+
+      <!-- Typed Assistant & Companion Input -->
+      <section class="card" aria-label="Ask Pan">
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ask Pan about quota or say hi…"
+            autocomplete="off"
+            aria-label="Ask Pan a question"
+          />
+          <button id="btn-ask" class="btn btn-primary" type="submit">Ask</button>
+        </form>
+        <div class="chips" aria-label="Quick prompts">
+          <button class="chip" type="button" data-prompt="Pan, how much quota do I have left?">Quota left?</button>
+          <button class="chip" type="button" data-prompt="When does it reset?">When reset?</button>
+          <button class="chip" type="button" data-prompt="Cheer me on!">Cheer me on</button>
+          <button class="chip" type="button" data-prompt="Let's lock in and focus">Focus mode</button>
+        </div>
+        <div id="voice-notice" class="voice-notice hidden" role="status"></div>
+      </section>
+
+      <!-- 30 Emotions Preview Drawer -->
+      <section class="card" aria-label="30 emotions preview">
+        <details class="emotions-drawer">
+          <summary>
+            <span>Pan's 30 Emotions (Preview)</span>
+            <span class="pill">30 poses</span>
+          </summary>
+          <div id="emotions-grid" class="emotions-grid"></div>
+        </details>
+      </section>
+    </main>
+
+    <script>/*__INLINE_JS__*/</script>
+  </body>
+</html>

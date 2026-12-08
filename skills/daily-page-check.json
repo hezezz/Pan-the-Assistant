@@ -1,0 +1,6 @@
+{
+  "id": "daily-page-check",
+  "name": "Daily Page & Inbox Check",
+  "description": "Quick combined check of connected Facebook Pages and Gmail unread messages.",
+  "prompt": "Check Facebook Pages and unread Gmail messages."
+}

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.pan-data/
+.pan-test-data/
+.pan-stdout.log
+.pan-stderr.log

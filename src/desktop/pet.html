@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' data:; img-src 'self' data:; media-src 'self' data: blob:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pan</title>
+    <style>/*__PET_CSS__*/</style>
+  </head>
+  <body class="size-small">
+    <div class="pet-root">
+      <!-- Modern Frosted-Glass Pop-Up Menu (5 Tabs: Brief, Talk, Skills, Connect, Moods) -->
+      <section id="popup-menu" class="popup-menu hidden" aria-label="Pan pop-up menu">
+        <div class="pop-top">
+          <div class="segmented" role="tablist" aria-label="Pan sections">
+            <button id="tab-brief" class="seg-btn" type="button" role="tab" aria-selected="true">Brief</button>
+            <button id="tab-talk" class="seg-btn" type="button" role="tab" aria-selected="false">Talk</button>
+            <button id="tab-skills" class="seg-btn" type="button" role="tab" aria-selected="false">Skills</button>
+            <button id="tab-connect" class="seg-btn" type="button" role="tab" aria-selected="false">Connect</button>
+            <button id="tab-moods" class="seg-btn" type="button" role="tab" aria-selected="false">Moods</button>
+          </div>
+          <button id="btn-collapse" class="icon-btn" type="button" title="Close pop-up">×</button>
+        </div>
+
+        <!-- TAB 1: Daily Briefing + Quota -->
+        <div id="pane-brief" class="tab-pane">
+          <div class="quota-hero-card">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 52 52">
+                <circle class="ring-bg" cx="26" cy="26" r="22" />
+                <circle id="ring-fg" class="ring-fg" cx="26" cy="26" r="22" />
+              </svg>
+              <div id="ring-label" class="ring-label">—</div>
+            </div>
+            <div class="quota-meta">
+              <div id="quota-title" class="quota-title">Loading quota…</div>
+              <div id="quota-reset" class="quota-sub">Checking Antigravity CLI</div>
+              <div id="hub-status" class="quota-sub">Live data</div>
+            </div>
+            <button id="btn-refresh" class="icon-btn" type="button" title="Refresh quota">↻</button>
+          </div>
+
+          <div id="bucket-pills" class="bucket-pills"></div>
+
+          <div class="settings-card">
+            <div class="card-head">
+              <span>Morning Briefing</span>
+              <div style="display:flex; gap:4px; align-items:center;">
+                <button id="btn-run-briefing" class="btn btn-primary btn-sm" type="button">Run Report</button>
+                <button id="btn-speak-briefing" class="btn btn-sm" type="button" title="Read morning report aloud">🔊</button>
+              </div>
+            </div>
+            <div id="briefing-summary" class="quota-sub">Tap Run Report for a live check of Calendar, Gmail, Facebook Pages, Quota, Projects &amp; Tasks.</div>
+            <div id="briefing-sections" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Talk & Research Chat -->
+        <div id="pane-talk" class="tab-pane hidden">
+          <div id="chat-log" class="chat-log" aria-live="polite">
+            <div class="msg msg-pan">Hey! I'm Pan. Ask me about your Gmail, Facebook Pages, projects, tasks, or quota!</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button id="btn-talk" class="btn btn-primary" type="button" style="flex:1">🎙 Tap to Talk</button>
+            <button id="btn-cancel-listening" class="btn btn-danger hidden" type="button" style="flex:1">Cancel Mic</button>
+            <button id="btn-cancel-thinking" class="btn btn-danger hidden" type="button" style="flex:1">Cancel</button>
+            <button id="btn-stop-speaking" class="btn btn-danger hidden" type="button">Stop</button>
+            <button id="btn-new-chat" class="btn" type="button" title="Start a fresh conversation">New</button>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" type="text" placeholder="Ask Pan anything…" autocomplete="off" />
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+          <div class="chips">
+            <button class="chip" type="button" data-prompt="Morning briefing">Briefing</button>
+            <button class="chip" type="button" data-prompt="What is on my calendar?">Calendar</button>
+            <button class="chip" type="button" data-prompt="Check my email">Gmail</button>
+            <button class="chip" type="button" data-prompt="Check Facebook pages">FB Pages</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: Reusable Skills & Tasks -->
+        <div id="pane-skills" class="tab-pane hidden">
+          <div class="settings-card">
+            <div class="card-head">
+              <span>Tasks &amp; Monitors</span>
+              <span id="tasks-count" class="badge-pill">0 open</span>
+            </div>
+            <form id="task-form" class="chat-form">
+              <input id="task-input" type="text" placeholder="Add a task for Pan to track…" autocomplete="off" />
+              <button class="btn btn-primary btn-sm" type="submit">Add</button>
+            </form>
+            <div id="tasks-list" style="display:flex; flex-direction:column; gap:4px;"></div>
+          </div>
+
+          <div class="card-head" style="padding: 2px 2px 0;">
+            <span>Reusable Skills</span>
+            <span class="quota-sub">Tap Run</span>
+          </div>
+          <div id="skills-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <!-- TAB 4: Connectors, Schedule, Local AI & Telemetry -->
+        <div id="pane-connect" class="tab-pane hidden">
+          <!-- Morning Schedule -->
+          <div class="settings-card">
+            <div class="card-head">
+              <span>Daily Briefing Schedule</span>
+              <button id="btn-toggle-schedule" class="toggle-btn" type="button" aria-pressed="true">Enabled</button>
+            </div>
+            <div class="setting-row">
+              <span>Briefing time</span>
+              <div style="display:flex; gap:5px; align-items:center;">
+                <input id="input-brief-time" class="field-input" type="time" value="08:00" style="width:92px;" />
+                <button id="btn-save-schedule" class="btn btn-sm" type="button">Save</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facebook Pages -->
+          <div class="settings-card">
+            <div class="card-head">
+              <span>Facebook Pages</span>
+              <span id="badge-fb" class="badge-pill">Not connected</span>
+            </div>
+            <input id="input-fb-token" class="field-input" type="password" placeholder="Paste Meta User Access Token…" />
+            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
+              <span id="fb-pages-list" class="quota-sub">Auto-discovers pages on your account</span>
+              <button id="btn-sync-fb" class="btn btn-primary btn-sm" type="button">Sync Pages</button>
+            </div>
+          </div>
+
+          <!-- Gmail -->
+          <div class="settings-card">
+            <div class="card-head">
+              <span>Gmail Inbox</span>
+              <span id="badge-gmail" class="badge-pill">CLI / App Pass</span>
+            </div>
+            <input id="input-gmail-email" class="field-input" type="email" placeholder="Gmail address (e.g. you@gmail.com)" />
+            <input id="input-gmail-pass" class="field-input" type="password" placeholder="16-letter Google App Password (no spaces)" />
+            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
+              <button id="btn-open-apppass" class="btn btn-sm" type="button">Get 16-char App Password ↗</button>
+              <button id="btn-save-gmail" class="btn btn-primary btn-sm" type="button">Save &amp; Test</button>
+            </div>
+            <span id="gmail-status-note" class="quota-sub">Uses Antigravity Gmail CLI or 16-letter App Password over TLS IMAP</span>
+          </div>
+
+          <!-- Whisper Voice + Optional Groq Key -->
+          <div class="settings-card">
+            <div class="card-head">
+              <span>Hearing &amp; AI Brain</span>
+              <span id="badge-stt" class="badge-pill">Whisper Local</span>
+            </div>
+            <input id="input-groq-key" class="field-input" type="password" placeholder="Optional free Groq API Key (ultra-fast Whisper + AI)" />
+            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
+              <button id="btn-open-groq" class="btn btn-sm" type="button">Get Groq Key ↗</button>
+              <button id="btn-save-groq" class="btn btn-sm" type="button">Save Key</button>
+            </div>
+            <span id="stt-status-note" class="quota-sub">Works 100% free offline via local Whisper ONNX (or &lt;300ms with Groq).</span>
+          </div>
+
+          <!-- Local AI (Ollama) -->
+          <div class="settings-card">
+            <div class="card-head">
+              <span>Local AI (Ollama)</span>
+              <span id="badge-ollama" class="badge-pill">Checking…</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
+              <span id="ollama-hint" class="quota-sub">Run `ollama run llama3.2:3b` for 0ms cloud-free chat</span>
+              <button id="btn-check-ollama" class="btn btn-sm" type="button">Recheck</button>
+            </div>
+          </div>
+
+          <!-- Pan Controls & Telemetry -->
+          <div class="settings-card">
+            <div class="setting-row">
+              <span>Sit on Taskbar</span>
+              <button id="btn-toggle-taskbar" class="toggle-btn" type="button" aria-pressed="true">Docked</button>
+            </div>
+            <div class="setting-row">
+              <span>Walk Left &amp; Right</span>
+              <button id="btn-toggle-roam" class="toggle-btn" type="button" aria-pressed="true">Walking</button>
+            </div>
+            <div class="setting-row">
+              <span>AI Brain</span>
+              <button id="btn-toggle-ai" class="toggle-btn" type="button" aria-pressed="true">On</button>
+            </div>
+            <div class="setting-row">
+              <span>Hold Space to Talk</span>
+              <button id="btn-toggle-space-ptt" class="toggle-btn" type="button" aria-pressed="true">On</button>
+            </div>
+            <div class="setting-row">
+              <span>Auto-Start on Windows</span>
+              <button id="btn-toggle-autostart" class="toggle-btn" type="button" aria-pressed="false">Off</button>
+            </div>
+            <div class="setting-row">
+              <span>Hotkeys</span>
+              <span class="quota-sub">Hold Space (Talk) · Ctrl+Shift+P (Hub)</span>
+            </div>
+            <div class="setting-row">
+              <span>Voice</span>
+              <select id="select-voice" aria-label="Pan neural voice"></select>
+            </div>
+            <div class="setting-row">
+              <span>Size</span>
+              <div class="segmented" role="group" aria-label="Pan size">
+                <button class="seg-btn size-opt" type="button" data-size="tiny" aria-pressed="false">S</button>
+                <button class="seg-btn size-opt" type="button" data-size="small" aria-pressed="true">M</button>
+                <button class="seg-btn size-opt" type="button" data-size="medium" aria-pressed="false">L</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span>Source</span>
+              <div class="segmented" role="group" aria-label="Quota source">
+                <button id="btn-mode-live" class="seg-btn" type="button" aria-pressed="true">Live</button>
+                <button id="btn-mode-sample" class="seg-btn" type="button" aria-pressed="false">Sample</button>
+              </div>
+            </div>
+            <div id="scenario-row" class="setting-row hidden">
+              <span>Scenario</span>
+              <select id="select-scenario" aria-label="Sample scenario"></select>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="card-head">
+              <span>System Health &amp; Telemetry</span>
+              <div style="display:flex; gap:4px;">
+                <button id="btn-health-check" class="btn btn-sm" type="button">Health Check</button>
+                <button id="btn-refresh-perf" class="btn btn-sm" type="button">↻</button>
+              </div>
+            </div>
+            <div id="telemetry-summary" class="quota-sub">No queries recorded yet.</div>
+            <div id="health-summary" class="quota-sub hidden"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: 30 Emotions -->
+        <div id="pane-moods" class="tab-pane hidden">
+          <div id="emotions-grid" class="emotions-grid"></div>
+        </div>
+      </section>
+
+      <!-- Floating Compact Pan Dock (Usage & Mic Hover ABOVE Pan!) -->
+      <div id="pet-dock" class="pet-dock">
+        <div id="mini-bubble" class="mini-bubble hidden" aria-live="polite"></div>
+
+        <div id="hover-hud" class="hover-hud">
+          <button id="hover-pill" class="hover-pill" type="button" title="Open Pan pop-up menu">
+            <span id="pill-dot" class="dot"></span>
+            <span id="pill-text">Pan · Loading…</span>
+          </button>
+          <button id="btn-dock-mic" class="mic-btn" type="button" title="Talk to Pan (Mic)" aria-label="Talk to Pan">
+            <svg id="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M5 10a7 7 0 0 0 14 0" />
+              <line x1="12" y1="17" x2="12" y2="22" />
+            </svg>
+            <svg id="icon-stop" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="pet-char" class="pet-character-wrap" title="Hover for quota & mic · Drag to move · Click to pet · Double-click for menu">
+          <div id="pet-flip" class="pet-flip face-right">
+            <div id="pet-frame" class="pet-sprite-frame anim-breathe">
+              <img id="pet-sprite" class="pan-sprite" alt="Pan" src="__PAN_TRANSPARENT_DATA_URI__" />
+            </div>
+          </div>
+
+          <div class="voice-wave" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="pet-fx" aria-hidden="true">
+            <span class="fx-heart">💛</span>
+            <svg class="tear tear-left" viewBox="0 0 12 16" fill="none">
+              <path d="M6 1C6 1 1 7.4 1 10.6C1 13.4 3.2 15.5 6 15.5C8.8 15.5 11 13.4 11 10.6C11 7.4 6 1 6 1Z" fill="#60A5FA" stroke="#2563EB" stroke-width="1"/>
+            </svg>
+            <svg class="tear tear-right" viewBox="0 0 12 16" fill="none">
+              <path d="M6 1C6 1 1 7.4 1 10.6C1 13.4 3.2 15.5 6 15.5C8.8 15.5 11 13.4 11 10.6C11 7.4 6 1 6 1Z" fill="#60A5FA" stroke="#2563EB" stroke-width="1"/>
+            </svg>
+            <svg class="sparkle sparkle-1" viewBox="0 0 20 20" fill="none">
+              <path d="M10 1L12.3 7.7L19 10L12.3 12.3L10 19L7.7 12.3L1 10L7.7 7.7L10 1Z" fill="#FACC15"/>
+            </svg>
+            <svg class="sparkle sparkle-2" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2L11.8 8.2L18 10L11.8 11.8L10 18L8.2 11.8L2 10L8.2 8.2L10 2Z" fill="#FDE047"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pet-shadow"></div>
+      </div>
+    </div>
+
+    <script>/*__PET_JS__*/</script>
+  </body>
+</html>
